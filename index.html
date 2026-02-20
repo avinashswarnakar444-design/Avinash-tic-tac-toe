@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="wclassth=device-wclassth, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>tic tac toe</title>
+</head>
+<link rel="stylesheet" href="index.css">
+<body><center>
+  <h2>TIC-TAC-TOE</h2>
+  <from>
+  </center>
+  <div class="container">
+    <div class="game">
+      <button class="box"><p></p></button>
+      <button class="box"><p></p></button>
+      <button class="box"><p></p></button>
+      <button class="box"><p></p></button>
+      <button class="box"><p></p></button>
+      <button class="box"><p></p></button>
+      <button class="box"><p></p></button>
+      <button class="box"><p></p></button>
+      <button class="box"><p></p></button>
+
+    </div>
+  </div>
+ 
+  </from>
+  <script>
+const squ=[
+[0,1,2],
+[3,4,5],
+[6,7,8],
+[0,3,6],
+[1,4,7],
+[2,5,8],
+[0,4,8],
+[2,4,6]
+];
+
+let turn = "X";
+let boxes = document.getElementsByClassName("box");
+function input()
+{
+for(let i=0;i<boxes.length;i++)
+{
+  boxes[i].addEventListener("click", function(){
+    if(turn=="X")
+    {
+      turn="O";
+        boxes[i].innerHTML="<p>X<p>"
+    }
+    else
+    {
+      turn="X"
+    boxes[i].innerHTML="<p>O</p>"
+    }
+    boxes[i].disabled = true;
+
+    winnercheck();
+
+    
+  });
+}
+}
+input();
+function winnercheck()
+{
+  for(let j of squ)
+  {
+    let p1=boxes[j[0]].innerText;
+    let p2=boxes[j[1]].innerText;
+    let p3=boxes[j[2]].innerText;
+
+    if(p1!="" && p1==p2 && p2==p3)
+    {
+      let el=document.createElement("div");
+      el.innerHTML="<h1>Winner is "+p1+"</h1>";
+      document.body.append(el);
+      block();
+      return;
+    }
+  }
+  let filled = 0;
+  for(let i=0;i<boxes.length;i++){
+    if(boxes[i].innerText!=""){
+      filled++;
+    }
+  }
+
+  if(filled==9){
+    let el=document.createElement("div");
+    el.innerHTML="<h1>Draw Match</h1>";
+    document.body.append(el);
+    block();
+  }
+}
+
+function block()
+{
+  for(let j=0;j<boxes.length;j++)
+  {
+    boxes[j].disabled=true;
+    if(j==8)
+    {
+      reset();
+    }
+  }
+}
+function reset()
+{
+ let b=document.createElement("button")
+ b.innerHTML="<P>reset</p>";
+b.style.position="absolute";
+b.style.top="780px";
+b.style.padding="10px"
+b.style.left = "50%";
+b.style.transform = "translateX(-50%)";
+b.style.backgroundColor="#803022";
+b.style.borderRadius="20px";
+ document.body.after(b)
+ b.addEventListener("click",()=>{
+   for(let j=0;j<boxes.length;j++)
+  {
+    window.location.reload();
+    input();
+  }
+  
+ })
+}
+  
+</script>
+</body>
+</html>
